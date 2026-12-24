@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Luma Cove Weligama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --border-light: #e5ddd1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title { font-family: 'Cormorant Garamond', serif; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon { width: 34px; height: 34px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-title { font-size: 23px; font-weight: 600; letter-spacing: 1.5px; }
+    .logo-sub { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
+
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { text-decoration: none; color: var(--text-dark); font-size: 13px; font-weight: 500; padding-bottom: 4px; position: relative; }
+    nav a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1.5px; background: var(--text-dark); }
+
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 300px;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before { content: ''; position: absolute; inset: 0; background: rgba(20, 22, 18, 0.56); }
+    .sub-hero-content { position: relative; z-index: 2; }
+    .sub-hero h1 { font-size: clamp(40px, 5vw, 58px); margin-bottom: 8px; }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      height: 260px;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      background: #1c1a18;
+    }
+
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .photo-card:hover img { transform: scale(1.06); }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .photo-tag {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      background: rgba(236, 211, 177, 0.92);
+      color: var(--text-dark);
+      padding: 2px 8px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.active { display: flex; }
+    .lightbox-inner { max-width: 900px; width: 100%; text-align: center; color: #fff; position: relative; }
+    .lightbox-inner img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 10px; }
+    .lightbox-title { margin-top: 12px; font-size: 15px; }
+    .lightbox-close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1000px) {
+      nav { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) { .gallery-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="restaurant.html">Restaurant</a>
+      <a href="ceylo-zuri.html">Ceylo Zuri</a>
+      <a href="facilities.html">Other Facilities</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="book.html">Book Now</a>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Gallery</h1>
+      <p>Rooms, Yoga &amp; Surf, Facilities, Ceylo Zuri, Food &amp; Alcohol at Luma Cove.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn"><i data-lucide="arrow-left" style="width:15px;"></i> Back to Home</a>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+        <button class="filter-btn" onclick="filterGallery('rooms', this)">Rooms</button>
+        <button class="filter-btn" onclick="filterGallery('yoga-surf', this)">Yoga &amp; Surf</button>
+        <button class="filter-btn" onclick="filterGallery('facilities', this)">Facilities</button>
+        <button class="filter-btn" onclick="filterGallery('ceylo-zuri', this)">Ceylo Zuri</button>
+        <button class="filter-btn" onclick="filterGallery('food', this)">Food</button>
+        <button class="filter-btn" onclick="filterGallery('alcohol', this)">Alcohol</button>
+      </div>
+    </div>
+
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()"><i data-lucide="x" style="width:28px;"></i></button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxTitle" class="lightbox-title"></div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const photos = [
+      { cat: 'rooms', label: 'Rooms', title: 'Ocean View Double Room', img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'rooms', label: 'Rooms', title: 'Cozy Single Room', img: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'yoga-surf', label: 'Yoga & Surf', title: 'Sunrise Yoga Session', img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'yoga-surf', label: 'Yoga & Surf', title: 'Weligama Surf Coaching', img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'facilities', label: 'Facilities', title: 'Swimming Pool & Ice Bath Recovery', img: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'facilities', label: 'Facilities', title: 'Cinnamon Garden Walk', img: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'ceylo-zuri', label: 'Ceylo Zuri', title: 'Coastal Linen Collection', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'ceylo-zuri', label: 'Ceylo Zuri', title: 'Handwoven Beach Totes', img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'food', label: 'Food', title: 'Sri Lankan Rice & Curry', img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'food', label: 'Food', title: 'Grilled Weligama Tuna', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'alcohol', label: 'Alcohol', title: 'Craft Gin Tonic Reserve', img: 'https://images.unsplash.com/photo-1551024709-8f23befd6f87?auto=format&fit=crop&w=900&q=80' },
+      { cat: 'alcohol', label: 'Alcohol', title: 'Sunset Cocktail Bar', img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    let currentCat = 'all';
+
+    function filterGallery(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const list = currentCat === 'all' ? photos : photos.filter(p => p.cat === currentCat);
+
+      grid.innerHTML = list.map(p => `
+        <div class="photo-card" onclick="openLightbox('${p.img}', '${p.title} — ${p.label}')">
+          <img src="${p.img}" alt="${p.title}" />
+          <div class="photo-caption">
+            <span>${p.title}</span>
+            <span class="photo-tag">${p.label}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    renderGallery();
+  </script>
+</body>
+</html>

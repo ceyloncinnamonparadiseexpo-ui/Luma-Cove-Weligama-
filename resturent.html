@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Menu &amp; Order — Luma Cove Weligama</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --accent-sand-hover: #e0bf91;
+      --border-light: #e5ddd1;
+      --in-stock-bg: #e6f6ec;
+      --in-stock-text: #146c38;
+      --out-stock-bg: #fdeaea;
+      --out-stock-text: #b42318;
+      --discount-bg: #fff3db;
+      --discount-text: #9a5b00;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      position: relative;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-dark);
+    }
+
+    /* ==================== HERO ==================== */
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 320px;
+      background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 22, 18, 0.58);
+    }
+
+    .sub-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .sub-hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--text-dark);
+      color: #ffffff;
+      border-color: var(--text-dark);
+    }
+
+    /* ==================== MAIN LAYOUT ==================== */
+    .restaurant-layout {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .menu-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .badge-cat {
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+    }
+
+    .badge-in {
+      background: var(--in-stock-bg);
+      color: var(--in-stock-text);
+    }
+
+    .badge-out {
+      background: var(--out-stock-bg);
+      color: var(--out-stock-text);
+    }
+
+    .badge-disc {
+      background: var(--discount-bg);
+      color: var(--discount-text);
+    }
+
+    .menu-body h3 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .menu-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee7dd;
+    }
+
+    .old-price {
+      font-size: 12px;
+      color: #8a8178;
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+
+    .final-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .btn-add {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--text-dark);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-add:hover:not(:disabled) {
+      background: #463f3a;
+    }
+
+    .btn-add:disabled {
+      background: #c7c0b8;
+      cursor: not-allowed;
+    }
+
+    /* ==================== BILL / CART & CARD PAYMENT ==================== */
+    .bill-panel {
+      position: sticky;
+      top: 90px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .bill-panel h2 {
+      font-size: 30px;
+      margin-bottom: 4px;
+    }
+
+    .bill-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .cart-items {
+      max-height: 240px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 0;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid #cbbda9;
+      background: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .promo-box input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #d5ccbf;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    .promo-box button {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent-sand);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+      color: var(--text-muted);
+    }
+
+    .summary-line.total {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .card-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card-box h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d5ccbf;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #003580;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-pay:hover {
+      opacity: 0.94;
+    }
+
+    .pay-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--in-stock-text);
+      font-weight: 600;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1020px) {
+      nav {
+        display: none;
+      }
+      .restaurant-layout {
+        grid-template-columns: 1fr;
+      }
+      .bill-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="restaurant.html" class="active">Restaurant</a>
+      <a href="ceylo-zuri.html">Ceylo Zuri</a>
+      <a href="facilities.html">Other Facilities</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="book.html">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Luma Cove Restaurant</h1>
+      <p>Food, beverages &amp; tropical drinks • 10% Service Charge • Card Payments Accepted</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENT ==================== -->
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-btn">
+        <i data-lucide="arrow-left" style="width: 15px;"></i> Back to Home
+      </a>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all', this)">All Items</button>
+        <button class="tab-btn" onclick="filterMenu('food', this)">Food</button>
+        <button class="tab-btn" onclick="filterMenu('beverage', this)">Beverages</button>
+        <button class="tab-btn" onclick="filterMenu('drink', this)">Drinks</button>
+      </div>
+    </div>
+
+    <div class="restaurant-layout">
+      <!-- Left: Menu Grid -->
+      <div id="menuGrid" class="menu-grid"></div>
+
+      <!-- Right: Order Summary, 10% Service Charge, Discount & Card Payment -->
+      <aside class="bill-panel">
+        <h2>Your Order</h2>
+        <p class="bill-sub">Promo code: <strong>LUMA10</strong> for extra 10% off</p>
+
+        <div id="cartItems" class="cart-items">
+          <p style="font-size: 13px; color: var(--text-muted);">No items added yet.</p>
+        </div>
+
+        <div class="promo-box">
+          <input type="text" id="promoInput" placeholder="Promo code (e.g. LUMA10)" />
+          <button type="button" onclick="applyPromo()">Apply</button>
+        </div>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="subtotalText">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Item &amp; Promo Discount</span>
+          <span id="discountText">-$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Service Charge (10%)</span>
+          <span id="serviceText">$0.00</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total Payable</span>
+          <span id="totalText">$0.00</span>
+        </div>
+
+        <form class="card-box" onsubmit="processCardPayment(event)">
+          <h3><i data-lucide="credit-card" style="width: 18px;"></i> Card Payment</h3>
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="Name on card" required />
+          </div>
+          <div class="form-group">
+            <label>Card Number (Visa / Mastercard)</label>
+            <input type="text" id="cardNumber" maxlength="19" placeholder="4242 •••• •••• 4242" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry (MM/YY)</label>
+              <input type="text" id="cardExpiry" maxlength="5" placeholder="12/28" required />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="password" id="cardCvv" maxlength="4" placeholder="123" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-pay">Pay by Card</button>
+          <div id="payMsg" class="pay-msg"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const menuData = [
+      {
+        id: 1,
+        name: 'Sri Lankan Rice & Curry',
+        category: 'food',
+        label: 'Food',
+        desc: 'Clay-pot curries, heirloom red rice, coconut sambol, dhal & papadam.',
+        price: 14,
+        discountPct: 10,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 2,
+        name: 'Grilled Weligama Tuna',
+        category: 'food',
+        label: 'Food',
+        desc: 'Freshly caught coastal tuna with garlic butter, lime & garden salad.',
+        price: 20,
+        discountPct: 0,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 3,
+        name: 'Lobster Beach Platter',
+        category: 'food',
+        label: 'Food',
+        desc: 'Seasonal grilled lobster served with fries & tropical herb sauce.',
+        price: 36,
+        discountPct: 15,
+        inStock: false,
+        img: 'https://images.unsplash.com/photo-1559737558-2bf22b2e1268?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 4,
+        name: 'Ceylon Cinnamon Latte',
+        category: 'beverage',
+        label: 'Beverage',
+        desc: 'Specialty espresso steamed with milk & pure Ceylon cinnamon.',
+        price: 6,
+        discountPct: 0,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 5,
+        name: 'Tropical Smoothie Bowl',
+        category: 'beverage',
+        label: 'Beverage',
+        desc: 'Chilled mango, papaya, coconut cream & toasted granola.',
+        price: 9,
+        discountPct: 10,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 6,
+        name: 'Sunset Passion Mojito',
+        category: 'drink',
+        label: 'Drink',
+        desc: 'Refreshing mint, lime, passion fruit & sparkling soda (mocktail/cocktail).',
+        price: 11,
+        discountPct: 0,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 7,
+        name: 'King Coconut Cooler',
+        category: 'drink',
+        label: 'Drink',
+        desc: 'Chilled Sri Lankan Thambili water with crushed lime & lemongrass.',
+        price: 5,
+        discountPct: 0,
+        inStock: true,
+        img: 'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 8,
+        name: 'Craft Gin Tonic Reserve',
+        category: 'drink',
+        label: 'Drink',
+        desc: 'Botanical gin, tonic & dehydrated citrus wheel.',
+        price: 13,
+        discountPct: 0,
+        inStock: false,
+        img: 'https://images.unsplash.com/photo-1551024709-8f23befd6f87?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let cart = {};
+    let promoActive = false;
+
+    function getDiscountedUnitPrice(item) {
+      return item.price * (1 - item.discountPct / 100);
+    }
+
+    function filterMenu(category, btn) {
+      activeFilter = category;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = activeFilter === 'all'
+        ? menuData
+        : menuData.filter(item => item.category === activeFilter);
+
+      grid.innerHTML = items.map(item => {
+        const finalUnit = getDiscountedUnitPrice(item);
+        return `
+          <div class="menu-card">
+            <img src="${item.img}" alt="${item.name}" />
+            <div class="menu-body">
+              <div>
+                <div class="badges">
+                  <span class="badge badge-cat">${item.label}</span>
+                  <span class="badge ${item.inStock ? 'badge-in' : 'badge-out'}">
+                    ${item.inStock ? 'In Stock' : 'Out of Stock'}
+                  </span>
+                  ${item.discountPct > 0 ? `<span class="badge badge-disc">${item.discountPct}% OFF</span>` : ''}
+                </div>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+              </div>
+              <div class="price-row">
+                <div>
+                  ${item.discountPct > 0 ? `<span class="old-price">$${item.price.toFixed(2)}</span>` : ''}
+                  <span class="final-price">$${finalUnit.toFixed(2)}</span>
+                </div>
+                <button class="btn-add" ${!item.inStock ? 'disabled' : ''} onclick="addToCart(${item.id})">
+                  ${item.inStock ? '+ Add' : 'Sold Out'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const item = menuData.find(m => m.id === id);
+      if (!item || !item.inStock) return;
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      promoActive = (code === 'LUMA10');
+      renderCart();
+      alert(promoActive ? 'LUMA10 applied! Extra 10% discount added.' : 'Invalid code. Try LUMA10.');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const ids = Object.keys(cart);
+
+      if (ids.length === 0) {
+        container.innerHTML = '<p style="font-size: 13px; color: var(--text-muted);">No items added yet.</p>';
+        updateSummary(0, 0);
+        return;
+      }
+
+      let subtotal = 0;
+      let itemDiscounts = 0;
+
+      container.innerHTML = ids.map(id => {
+        const item = menuData.find(m => m.id === Number(id));
+        const qty = cart[id];
+        const lineOriginal = item.price * qty;
+        const lineDiscounted = getDiscountedUnitPrice(item) * qty;
+        subtotal += lineOriginal;
+        itemDiscounts += (lineOriginal - lineDiscounted);
+
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong><br />
+              <small style="color: var(--text-muted);">$${lineDiscounted.toFixed(2)}</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const afterItemDiscount = subtotal - itemDiscounts;
+      const promoDiscount = promoActive ? afterItemDiscount * 0.10 : 0;
+      const totalDiscount = itemDiscounts + promoDiscount;
+
+      updateSummary(subtotal, totalDiscount);
+    }
+
+    function updateSummary(subtotal, totalDiscount) {
+      const discountedSubtotal = Math.max(0, subtotal - totalDiscount);
+      const serviceCharge = discountedSubtotal * 0.10; // 10% Service Charge
+      const total = discountedSubtotal + serviceCharge;
+
+      document.getElementById('subtotalText').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('discountText').textContent = `-$${totalDiscount.toFixed(2)}`;
+      document.getElementById('serviceText').textContent = `$${serviceCharge.toFixed(2)}`;
+      document.getElementById('totalText').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function processCardPayment(e) {
+      e.preventDefault();
+      const totalText = document.getElementById('totalText').textContent;
+      if (Object.keys(cart).length === 0) {
+        alert('Please add at least one item to your order first.');
+        return;
+      }
+      const holder = document.getElementById('cardName').value;
+      document.getElementById('payMsg').textContent =
+        `Demo payment approved for ${holder} (${totalText} incl. 10% service charge).`;
+      cart = {};
+      renderCart();
+      e.target.reset();
+    }
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>

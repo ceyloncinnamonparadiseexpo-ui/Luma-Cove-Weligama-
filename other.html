@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Other Facilities — Luma Cove Weligama</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --accent-sand-hover: #e0bf91;
+      --border-light: #e5ddd1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      position: relative;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-dark);
+    }
+
+    /* ==================== HERO ==================== */
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 340px;
+      background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 22, 18, 0.56);
+    }
+
+    .sub-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sub-hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 30px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: var(--accent-sand);
+    }
+
+    /* ==================== HORIZONTAL FACILITY CARDS ==================== */
+    .facility-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .facility-row {
+      display: flex;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .facility-row:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .facility-row img {
+      width: 390px;
+      height: 280px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .facility-info {
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 5px 12px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .facility-info h3 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .facility-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .facility-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .facility-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .facility-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee7dd;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .price span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-book {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: none;
+      background-color: var(--text-dark);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-book:hover {
+      background-color: #463f3a;
+      transform: translateY(-2px);
+    }
+
+    /* ==================== BOOKING MODAL ==================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-box h2 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5ccbf;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      background-color: var(--accent-sand);
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-sand-hover);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .facility-row {
+        flex-direction: column;
+      }
+      .facility-row img {
+        width: 100%;
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="facilities.html" class="active">Other Facilities</a>
+      <a href="book.html">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Other Facilities</h1>
+      <p>Ice bath recovery, swimming pool, cooking classes &amp; cinnamon garden tours.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENT ==================== -->
+  <div class="container">
+    <a href="index.html" class="back-btn">
+      <i data-lucide="arrow-left" style="width: 15px;"></i> Back to Home
+    </a>
+
+    <div class="facility-list">
+
+      <!-- 1. Ice Bath -->
+      <div class="facility-row">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Ice Bath" />
+        <div class="facility-info">
+          <div>
+            <span class="tag-badge">Recovery &amp; Wellness</span>
+            <h3>Ice Bath</h3>
+            <p>Guided cold-plunge recovery session (8°C–10°C) ideal after surfing or workouts. Includes breathwork guidance and warm herbal tea.</p>
+            <div class="facility-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 7:30 AM – 6:00 PM</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 30 Mins</span>
+              <span><i data-lucide="snowflake" style="width: 15px;"></i> Guided Session</span>
+            </div>
+          </div>
+          <div class="facility-bottom">
+            <div class="price">$15 <span>/ session</span></div>
+            <button class="btn-book" onclick="openModal('Ice Bath', '7:30 AM – 6:00 PM (30 Mins)', '$15 / session')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Session
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Swimming Pool -->
+      <div class="facility-row">
+        <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=800&q=80" alt="Swimming Pool" />
+        <div class="facility-info">
+          <div>
+            <span class="tag-badge">Pool &amp; Lounge</span>
+            <h3>Swimming Pool</h3>
+            <p>Relax in our tropical swimming pool surrounded by palm trees, sun loungers, pool towels and poolside drinks.</p>
+            <div class="facility-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 7:00 AM – 9:00 PM</span>
+              <span><i data-lucide="users" style="width: 15px;"></i> Guests Free / Day Pass</span>
+              <span><i data-lucide="sun" style="width: 15px;"></i> All Day Access</span>
+            </div>
+          </div>
+          <div class="facility-bottom">
+            <div class="price">$10 <span>/ day pass (Free for room guests)</span></div>
+            <button class="btn-book" onclick="openModal('Swimming Pool Day Pass', '7:00 AM – 9:00 PM', '$10 / day pass')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Reserve Access
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Cooking Class -->
+      <div class="facility-row">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Cooking Class" />
+        <div class="facility-info">
+          <div>
+            <span class="tag-badge">Culinary Experience</span>
+            <h3>Sri Lankan Cooking Class</h3>
+            <p>Hands-on local cooking class preparing traditional rice &amp; curry, coconut sambol, dhal and freshly grated spice blends.</p>
+            <div class="facility-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 11:00 AM – 2:00 PM</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 3 Hours</span>
+              <span><i data-lucide="utensils" style="width: 15px;"></i> Meal Included</span>
+            </div>
+          </div>
+          <div class="facility-bottom">
+            <div class="price">$28 <span>/ person</span></div>
+            <button class="btn-book" onclick="openModal('Sri Lankan Cooking Class', '11:00 AM – 2:00 PM (3 Hours)', '$28 / person')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Class
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Cinnamon Garden Visit -->
+      <div class="facility-row">
+        <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80" alt="Cinnamon Garden Visit" />
+        <div class="facility-info">
+          <div>
+            <span class="tag-badge">Estate Tour</span>
+            <h3>Cinnamon Garden Visit</h3>
+            <p>Walk through our lush Ceylon cinnamon plantation, see live peeling &amp; quill rolling, and taste fresh cinnamon tea.</p>
+            <div class="facility-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 9:00 AM / 4:00 PM</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 90 Mins</span>
+              <span><i data-lucide="leaf" style="width: 15px;"></i> Guided Tour</span>
+            </div>
+          </div>
+          <div class="facility-bottom">
+            <div class="price">$18 <span>/ person</span></div>
+            <button class="btn-book" onclick="openModal('Cinnamon Garden Visit', '9:00 AM or 4:00 PM (90 Mins)', '$18 / person')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Visit
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div id="facilityModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">
+        <i data-lucide="x" style="width: 22px;"></i>
+      </button>
+      <h2 id="modalTitle">Book Facility</h2>
+      <p id="modalMeta">Time • Price</p>
+
+      <form onsubmit="submitFacilityBooking(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="fName" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="fDate" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time Slot</label>
+          <input type="text" id="fTime" placeholder="e.g. 9:00 AM" required />
+        </div>
+        <div class="form-group">
+          <label>Guests</label>
+          <select id="fGuests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Phone</label>
+          <input type="tel" id="fPhone" placeholder="+94 77 123 4567" required />
+        </div>
+        <button type="submit" class="btn-submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let currentFacility = '';
+
+    function openModal(title, time, price) {
+      currentFacility = title;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = `Schedule: ${time}  •  ${price}`;
+      document.getElementById('facilityModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('facilityModal').classList.remove('active');
+    }
+
+    function submitFacilityBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value;
+      const date = document.getElementById('fDate').value;
+      const time = document.getElementById('fTime').value;
+      alert(`Booking confirmed for ${name}!\nFacility: ${currentFacility}\nDate: ${date} (${time})`);
+      closeModal();
+      e.target.reset();
+    }
+
+    document.getElementById('facilityModal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>

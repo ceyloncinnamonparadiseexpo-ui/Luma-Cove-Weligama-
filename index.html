@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luma Cove Weligama — Tropical Stay & Private Rooms</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --accent-sand-hover: #e2c297;
+      --border-light: #e5ddd1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== HEADER / NAVBAR ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.92) 70%,
+        rgba(255, 255, 255, 0.78) 100%
+      );
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-dark);
+    }
+
+    .btn-book {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--text-dark);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-book:hover {
+      background: var(--text-dark);
+      color: #fff;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 76vh;
+      min-height: 540px;
+      margin-top: 68px;
+      background: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 6%;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 26, 22, 0.72) 0%,
+        rgba(20, 26, 22, 0.45) 45%,
+        rgba(20, 26, 22, 0.1) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      color: #ffffff;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5.5vw, 72px);
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 50px;
+      background-color: var(--accent-sand);
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-sand-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 26px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .hero-location {
+      position: absolute;
+      right: 36px;
+      bottom: 24px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==================== 6 FEATURE CARDS ==================== */
+    .cards-section {
+      padding: 28px 36px;
+      background: #ffffff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      height: 360px;
+      border-radius: 4px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      background-color: #222;
+    }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.06);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(15, 14, 12, 0.88) 0%,
+        rgba(15, 14, 12, 0.4) 45%,
+        rgba(15, 14, 12, 0) 100%
+      );
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-icon {
+      width: 22px;
+      height: 22px;
+      margin-bottom: 10px;
+      stroke-width: 1.5;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 12px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    /* ==================== BOTTOM FEATURES BAR ==================== */
+    .features-bar {
+      background-color: var(--bg-cream);
+      border-top: 1px solid var(--border-light);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      position: relative;
+    }
+
+    .feature-item i {
+      width: 22px;
+      height: 22px;
+      color: #4b433c;
+      stroke-width: 1.5;
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background-color: #d7cec2;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1200px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      nav {
+        display: none; /* Mobile menu button can be added here */
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 14px 20px;
+      }
+      .hero {
+        height: auto;
+        padding: 80px 24px 70px;
+      }
+      .cards-section {
+        padding: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .divider {
+        display: none;
+      }
+      .features-bar {
+        padding: 24px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <a href="#" class="logo">
+      <!-- Simple Palm Tree SVG Logo -->
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="cinnamon.html">Cinnamon Store</a>
+      <a href="resturent.html">Restaurant</a>
+      <a href="clothes.html">Ceylo Zuri</a>
+      <a href="other.html">Other Facilities</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <a href="book.html" class="btn-book">
+      <i data-lucide="calendar-days" style="width: 15px; height: 15px;"></i>
+      Book Now
+    </a>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">Luma Cove Weligama</div>
+      <h1>Tropical Stay &amp;<br />Private Rooms</h1>
+      <p>
+        Escape to a peaceful coastal retreat, where nature, comfort and Sri Lankan hospitality come together.
+      </p>
+      <div class="hero-buttons">
+        <a href="rooms.html" class="btn-primary">
+          Explore Rooms
+          <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+        </a>
+        <a href="#discover" class="btn-outline">Discover Luma Cove</a>
+      </div>
+    </div>
+
+    <div class="hero-location">
+      <i data-lucide="map-pin" style="width: 15px; height: 15px;"></i>
+      <span>Weligama, Sri Lanka</span>
+    </div>
+  </section>
+
+  <!-- ==================== 6 CARDS SECTION ==================== -->
+  <section class="cards-section">
+    <div class="cards-grid">
+
+      <!-- Card 1: Rooms -->
+      <a href="rooms.html" class="card" id="rooms">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80" alt="Rooms" />
+        <div class="card-content">
+          <i data-lucide="bed-double" class="card-icon"></i>
+          <h3>Rooms</h3>
+          <p>Comfortable stays in a tropical setting.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+      <!-- Card 2: Cinnamon Store -->
+      <a href="cinnamon.html" class="card" id="cinnamon">
+        <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=80" alt="Cinnamon Store" />
+        <div class="card-content">
+          <i data-lucide="leaf" class="card-icon"></i>
+          <h3>Cinnamon Store</h3>
+          <p>Pure Ceylon cinnamon and natural products.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+      <!-- Card 3: Restaurant -->
+      <a href="resturent.html" class="card" id="restaurant">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant" />
+        <div class="card-content">
+          <i data-lucide="utensils" class="card-icon"></i>
+          <h3>Restaurant</h3>
+          <p>Fresh flavours, ocean views, local &amp; international cuisine.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+      <!-- Card 4: Ceylo Zuri -->
+      <a href="clothes.html" class="card" id="ceylo-zuri">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Ceylo Zuri" />
+        <div class="card-content">
+          <i data-lucide="shirt" class="card-icon"></i>
+          <h3>Ceylo Zuri</h3>
+          <p>Sri Lankan inspired clothing &amp; accessories.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+      <!-- Card 5: Other Facilities -->
+      <a href="other.html" class="card" id="facilities">
+        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=600&q=80" alt="Other Facilities" />
+        <div class="card-content">
+          <i data-lucide="waves" class="card-icon"></i>
+          <h3>Other Facilities</h3>
+          <p>From pool to chill spaces, everything you need.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+      <!-- Card 6: Yoga & Surf -->
+      <a href="yoga-surf.html" class="card" id="yoga">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" alt="Yoga & Surf" />
+        <div class="card-content">
+          <i data-lucide="flower-2" class="card-icon"></i>
+          <h3>Yoga &amp; Surf</h3>
+          <p>Find balance, ride the waves, feel alive.</p>
+          <span class="card-link">Explore <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES BAR ==================== -->
+  <section class="features-bar">
+    <div class="feature-item">
+      <i data-lucide="sprout"></i>
+      <span>Authentic Sri Lankan Experience</span>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-item">
+      <i data-lucide="waves"></i>
+      <span>Ocean Access</span>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-item">
+      <i data-lucide="flower-2"></i>
+      <span>Wellness &amp; Relaxation</span>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-item">
+      <i data-lucide="mountain"></i>
+      <span>Local &amp; Sustainable</span>
+    </div>
+    <div class="divider"></div>
+    <div class="feature-item">
+      <i data-lucide="heart"></i>
+      <span>Warm Hospitality</span>
+    </div>
+  </section>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

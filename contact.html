@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Luma Cove Weligama</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --border-light: #e5ddd1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title { font-family: 'Cormorant Garamond', serif; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-dark); }
+    .logo-icon { width: 34px; height: 34px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-title { font-size: 23px; font-weight: 600; letter-spacing: 1.5px; }
+    .logo-sub { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-muted); margin-top: 3px; }
+
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { text-decoration: none; color: var(--text-dark); font-size: 13px; font-weight: 500; padding-bottom: 4px; position: relative; }
+    nav a.active::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1.5px; background: var(--text-dark); }
+
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 280px;
+      background: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before { content: ''; position: absolute; inset: 0; background: rgba(20, 22, 18, 0.58); }
+    .sub-hero-content { position: relative; z-index: 2; }
+    .sub-hero h1 { font-size: clamp(40px, 5vw, 56px); margin-bottom: 8px; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 26px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .panel h2 { font-size: 32px; margin-bottom: 14px; }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .info-item strong { display: block; color: var(--text-dark); margin-bottom: 2px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d5ccbf;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn-send {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--text-dark);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .map-box {
+      margin-top: 28px;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .map-header {
+      padding: 16px 22px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .map-header h2 { font-size: 28px; }
+    .map-box iframe { width: 100%; height: 400px; border: 0; display: block; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="restaurant.html">Restaurant</a>
+      <a href="ceylo-zuri.html">Ceylo Zuri</a>
+      <a href="facilities.html">Other Facilities</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="book.html">Book Now</a>
+    </nav>
+  </header>
+
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Contact Us</h1>
+      <p>Get in touch with Luma Cove Weligama &amp; view our location.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <a href="index.html" class="back-btn"><i data-lucide="arrow-left" style="width:15px;"></i> Back to Home</a>
+
+    <div class="contact-grid">
+      <div class="panel">
+        <h2>Contact Details</h2>
+
+        <div class="info-item">
+          <i data-lucide="map-pin" style="width:18px; margin-top:2px;"></i>
+          <div><strong>Location</strong>Weligama, Southern Province, Sri Lanka</div>
+        </div>
+
+        <div class="info-item">
+          <i data-lucide="phone" style="width:18px; margin-top:2px;"></i>
+          <div><strong>Phone / WhatsApp</strong>+94 77 123 4567</div>
+        </div>
+
+        <div class="info-item">
+          <i data-lucide="mail" style="width:18px; margin-top:2px;"></i>
+          <div><strong>Email</strong>hello@lumacoveweligama.com</div>
+        </div>
+
+        <div class="info-item">
+          <i data-lucide="clock" style="width:18px; margin-top:2px;"></i>
+          <div><strong>Front Desk</strong>Open 24/7</div>
+        </div>
+      </div>
+
+      <form class="panel" onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.'); this.reset();">
+        <h2>Send a Message</h2>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone or Email</label>
+          <input type="text" placeholder="+94 77 123 4567 or you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Send Message</button>
+      </form>
+    </div>
+
+    <div class="map-box">
+      <div class="map-header">
+        <h2>Location Map — Weligama, Sri Lanka</h2>
+        <span style="font-size:13px; color:var(--text-muted);">6.004° N, 80.429° E (Approx.)</span>
+      </div>
+      <iframe
+        title="Weligama Sri Lanka Map"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Weligama,Sri+Lanka&output=embed">
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

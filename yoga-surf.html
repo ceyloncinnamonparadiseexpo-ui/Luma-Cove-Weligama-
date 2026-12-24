@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yoga &amp; Surf — Luma Cove Weligama</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --accent-sand-hover: #e0bf91;
+      --border-light: #e5ddd1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      position: relative;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-dark);
+    }
+
+    /* ==================== HERO ==================== */
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 350px;
+      background: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 22, 18, 0.56);
+    }
+
+    .sub-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sub-hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: var(--accent-sand);
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* ==================== HORIZONTAL LESSON CARDS ==================== */
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .lesson-row {
+      display: flex;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lesson-row:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .lesson-row img {
+      width: 380px;
+      height: 270px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .lesson-info {
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 5px 12px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .lesson-info h3 {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .lesson-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .lesson-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lesson-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee7dd;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .price span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-book-now {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: none;
+      background-color: var(--text-dark);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-book-now:hover {
+      background-color: #463f3a;
+      transform: translateY(-2px);
+    }
+
+    /* ==================== BOOKING MODAL ==================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-box h2 {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5ccbf;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      background-color: var(--accent-sand);
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-sand-hover);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .lesson-row {
+        flex-direction: column;
+      }
+      .lesson-row img {
+        width: 100%;
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="yoga-surf.html" class="active">Yoga &amp; Surf</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Yoga &amp; Surf</h1>
+      <p>Find balance on the mat and ride the iconic waves of Weligama Bay.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENT ==================== -->
+  <div class="container">
+    <a href="index.html" class="back-btn">
+      <i data-lucide="arrow-left" style="width: 15px;"></i> Back to Home
+    </a>
+
+    <!-- ==================== YOGA LESSONS ==================== -->
+    <h2 class="section-title">Yoga Sessions</h2>
+    <p class="section-subtitle">Daily guided sessions on our open-air rooftop shala overlooking the ocean.</p>
+
+    <div class="lesson-list">
+      <!-- 1. Sunrise Vinyasa Yoga -->
+      <div class="lesson-row">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Sunrise Yoga" />
+        <div class="lesson-info">
+          <div>
+            <span class="tag-badge">Morning Flow • All Levels</span>
+            <h3>Sunrise Vinyasa Yoga</h3>
+            <p>Energizing morning flow to wake up your body and prepare for a day in the ocean. Mats and herbal tea included.</p>
+            <div class="lesson-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 7:00 AM – 8:15 AM</span>
+              <span><i data-lucide="calendar" style="width: 15px;"></i> Daily</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 75 Mins</span>
+            </div>
+          </div>
+          <div class="lesson-bottom">
+            <div class="price">$12 <span>/ session</span></div>
+            <button class="btn-book-now" onclick="openBooking('Sunrise Vinyasa Yoga', '7:00 AM – 8:15 AM', '$12')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Lesson
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Sunset Hatha & Meditation -->
+      <div class="lesson-row">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Sunset Yoga" />
+        <div class="lesson-info">
+          <div>
+            <span class="tag-badge">Evening Chill • Beginner Friendly</span>
+            <h3>Sunset Hatha &amp; Breathwork</h3>
+            <p>Slow, restorative stretches and guided meditation as the sun sets over Weligama beach. Perfect after surfing.</p>
+            <div class="lesson-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 5:30 PM – 6:30 PM</span>
+              <span><i data-lucide="calendar" style="width: 15px;"></i> Tue, Thu, Sat, Sun</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 60 Mins</span>
+            </div>
+          </div>
+          <div class="lesson-bottom">
+            <div class="price">$10 <span>/ session</span></div>
+            <button class="btn-book-now" onclick="openBooking('Sunset Hatha & Breathwork', '5:30 PM – 6:30 PM', '$10')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Lesson
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SURF LESSONS ==================== -->
+    <h2 class="section-title">Surf Lessons &amp; Rentals</h2>
+    <p class="section-subtitle">Learn with ISA-certified local instructors right on Weligama's beginner-friendly sandy break.</p>
+
+    <div class="lesson-list">
+      <!-- 3. Beginner Surf Lesson -->
+      <div class="lesson-row">
+        <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=800&q=80" alt="Surf Lesson" />
+        <div class="lesson-info">
+          <div>
+            <span class="tag-badge">Beginner • Group or Private</span>
+            <h3>Surf Lesson (Beginner)</h3>
+            <p>Beach theory, paddling, pop-up technique and water coaching. Surfboard, rash guard and reef booties provided.</p>
+            <div class="lesson-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 8:00 AM / 3:30 PM</span>
+              <span><i data-lucide="calendar" style="width: 15px;"></i> Daily</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> 90 Mins</span>
+            </div>
+          </div>
+          <div class="lesson-bottom">
+            <div class="price">$25 <span>/ person</span></div>
+            <button class="btn-book-now" onclick="openBooking('Surf Lesson (Beginner)', '8:00 AM or 3:30 PM', '$25')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Book Lesson
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Surfboard Rental -->
+      <div class="lesson-row">
+        <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?auto=format&fit=crop&w=800&q=80" alt="Surfboard Rental" />
+        <div class="lesson-info">
+          <div>
+            <span class="tag-badge">Equipment Rental</span>
+            <h3>Surfboard Rental</h3>
+            <p>Choose from quality soft-tops, funboards, longboards and shortboards. Wax included with every rental.</p>
+            <div class="lesson-meta">
+              <span><i data-lucide="clock" style="width: 15px;"></i> 6:30 AM – 6:30 PM</span>
+              <span><i data-lucide="calendar" style="width: 15px;"></i> Daily</span>
+              <span><i data-lucide="hourglass" style="width: 15px;"></i> Full Day</span>
+            </div>
+          </div>
+          <div class="lesson-bottom">
+            <div class="price">$8 <span>/ day</span></div>
+            <button class="btn-book-now" onclick="openBooking('Surfboard Rental', '6:30 AM – 6:30 PM (Full Day)', '$8')">
+              <i data-lucide="calendar-check" style="width: 15px;"></i> Reserve Board
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING POPUP MODAL ==================== -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBooking()">
+        <i data-lucide="x" style="width: 22px;"></i>
+      </button>
+      <h2 id="modalTitle">Book Lesson</h2>
+      <p id="modalDetails">Time • Price</p>
+
+      <form onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="guestName" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="bookingDate" required />
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="guestCount">
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp / Phone Number</label>
+          <input type="tel" id="guestPhone" placeholder="+94 77 123 4567" required />
+        </div>
+        <button type="submit" class="btn-submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    let selectedLesson = '';
+
+    function openBooking(title, time, price) {
+      selectedLesson = title;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDetails').textContent = `Time: ${time}  •  Price: ${price}`;
+      document.getElementById('bookingModal').classList.add('active');
+    }
+
+    function closeBooking() {
+      document.getElementById('bookingModal').classList.remove('active');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value;
+      const date = document.getElementById('bookingDate').value;
+      alert(`Thank you, ${name}! Your booking request for "${selectedLesson}" on ${date} has been received.`);
+      closeBooking();
+      e.target.reset();
+    }
+
+    // Close modal when clicking outside the box
+    document.getElementById('bookingModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeBooking();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylo Zuri Boutique — Luma Cove Weligama</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-cream: #faf6f0;
+      --text-dark: #2c2825;
+      --text-muted: #5a534c;
+      --accent-sand: #ecd3b1;
+      --accent-sand-hover: #e0bf91;
+      --border-light: #e5ddd1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+    }
+
+    h1, h2, h3, .logo-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== HEADER ==================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+      padding-bottom: 4px;
+      position: relative;
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--text-dark);
+    }
+
+    /* ==================== HERO ==================== */
+    .sub-hero {
+      position: relative;
+      margin-top: 68px;
+      height: 340px;
+      background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 24px;
+    }
+
+    .sub-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 22, 18, 0.56);
+    }
+
+    .sub-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .sub-hero h1 {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .sub-hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 30px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: var(--accent-sand);
+    }
+
+    /* ==================== HORIZONTAL PRODUCT CARDS ==================== */
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .product-row {
+      display: flex;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-row:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-row img {
+      width: 360px;
+      height: 270px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 5px 12px;
+      border-radius: 50px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .product-info h3 {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .size-chip {
+      padding: 4px 10px;
+      border: 1px solid #d5ccbf;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #fff;
+    }
+
+    .product-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #eee7dd;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .price span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: none;
+      background-color: #1ea852;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-order:hover {
+      background-color: #188c43;
+      transform: translateY(-2px);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .product-row {
+        flex-direction: column;
+      }
+      .product-row img {
+        width: 100%;
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M32 54 C32 38, 30 28, 34 18" />
+        <path d="M34 18 C24 14, 15 17, 10 24" />
+        <path d="M34 18 C26 10, 18 8, 12 10" />
+        <path d="M34 18 C36 8, 44 6, 52 10" />
+        <path d="M34 18 C43 13, 50 17, 54 24" />
+        <path d="M12 54 Q32 48 52 54" />
+      </svg>
+      <div class="logo-text">
+        <span class="logo-title">LUMA COVE</span>
+        <span class="logo-sub">WELIGAMA</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="ceylo-zuri.html" class="active">Ceylo Zuri</a>
+      <a href="facilities.html">Other Facilities</a>
+      <a href="yoga-surf.html">Yoga &amp; Surf</a>
+      <a href="book.html">Book Now</a>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="sub-hero">
+    <div class="sub-hero-content">
+      <h1>Ceylo Zuri</h1>
+      <p>Sri Lankan inspired coastal clothing, resort wear &amp; handcrafted accessories.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENT ==================== -->
+  <div class="container">
+    <a href="index.html" class="back-btn">
+      <i data-lucide="arrow-left" style="width: 15px;"></i> Back to Home
+    </a>
+
+    <div class="product-list">
+
+      <!-- 1. Linen Beach Dress -->
+      <div class="product-row">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Coastal Linen Dress" />
+        <div class="product-info">
+          <div>
+            <span class="tag-badge">Women's Resort Wear</span>
+            <h3>Coastal Linen Dress</h3>
+            <p>Lightweight, breathable 100% handloom linen dress designed for warm tropical days by the ocean.</p>
+            <div class="size-row">
+              Sizes:
+              <span class="size-chip">S</span>
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+              <span class="size-chip">XL</span>
+            </div>
+          </div>
+          <div class="product-bottom">
+            <div class="price">$38 <span>(LKR 11,400)</span></div>
+            <a href="https://wa.me/94771234567?text=Hello%20Ceylo%20Zuri%2C%20I%20would%20like%20to%20order%20the%20Coastal%20Linen%20Dress." target="_blank" rel="noopener noreferrer" class="btn-order">
+              <i data-lucide="message-circle" style="width: 16px;"></i> Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Tropical Linen Shirt -->
+      <div class="product-row">
+        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80" alt="Tropical Linen Shirt" />
+        <div class="product-info">
+          <div>
+            <span class="tag-badge">Men's Collection</span>
+            <h3>Island Linen Button-Up Shirt</h3>
+            <p>Relaxed-fit Sri Lankan cotton-linen shirt ideal for beach walks, dinners and sunset drinks.</p>
+            <div class="size-row">
+              Sizes:
+              <span class="size-chip">S</span>
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+              <span class="size-chip">XL</span>
+            </div>
+          </div>
+          <div class="product-bottom">
+            <div class="price">$28 <span>(LKR 8,400)</span></div>
+            <a href="https://wa.me/94771234567?text=Hello%20Ceylo%20Zuri%2C%20I%20would%20like%20to%20order%20the%20Island%20Linen%20Shirt." target="_blank" rel="noopener noreferrer" class="btn-order">
+              <i data-lucide="message-circle" style="width: 16px;"></i> Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Handwoven Beach Tote -->
+      <div class="product-row">
+        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80" alt="Handwoven Beach Tote" />
+        <div class="product-info">
+          <div>
+            <span class="tag-badge">Accessories</span>
+            <h3>Handwoven Cane Beach Tote</h3>
+            <p>Ethically made by southern Sri Lankan artisans. Spacious enough for towels, sunscreen and surf essentials.</p>
+            <div class="size-row">
+              Option:
+              <span class="size-chip">Standard Size</span>
+            </div>
+          </div>
+          <div class="product-bottom">
+            <div class="price">$22 <span>(LKR 6,600)</span></div>
+            <a href="https://wa.me/94771234567?text=Hello%20Ceylo%20Zuri%2C%20I%20would%20like%20to%20order%20the%20Handwoven%20Beach%20Tote." target="_blank" rel="noopener noreferrer" class="btn-order">
+              <i data-lucide="message-circle" style="width: 16px;"></i> Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Handmade Island Jewelry -->
+      <div class="product-row">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80" alt="Island Jewelry" />
+        <div class="product-info">
+          <div>
+            <span class="tag-badge">Jewelry</span>
+            <h3>Artisan Shell &amp; Brass Jewelry</h3>
+            <p>Minimalist handcrafted necklaces, earrings and bracelets inspired by the Sri Lankan coastline.</p>
+            <div class="size-row">
+              Option:
+              <span class="size-chip">One Size</span>
+            </div>
+          </div>
+          <div class="product-bottom">
+            <div class="price">$18 <span>(LKR 5,400)</span></div>
+            <a href="https://wa.me/94771234567?text=Hello%20Ceylo%20Zuri%2C%20I%20would%20like%20to%20order%20the%20Artisan%20Jewelry." target="_blank" rel="noopener noreferrer" class="btn-order">
+              <i data-lucide="message-circle" style="width: 16px;"></i> Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

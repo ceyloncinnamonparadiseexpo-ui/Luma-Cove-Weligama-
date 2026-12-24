@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylo Cinnamon Estate | Authentic Sri Lankan Ceylon Cinnamon</title>
+    <meta name="description" content="Discover authentic, organic, single-estate Ceylon Cinnamon directly from Ceylo Cinnamon Estate in Sri Lanka. Alba quills, C5 Special, Powder, and Essential Oils.">
+
+    <!-- Google Fonts: Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B3022',
+                            light: '#2A4734',
+                            dark: '#111F16'
+                        },
+                        cinnamon: {
+                            DEFAULT: '#8B4513',
+                            light: '#A85A24',
+                            dark: '#66310C'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#D9BC82',
+                            dark: '#9E7C3B'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF6F0',
+                            dark: '#F0E7D8'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle decorative pattern for hero and dark sections */
+        .hero-pattern {
+            background-color: #1B3022;
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(139, 69, 19, 0.25) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest-dark font-sans antialiased selection:bg-gold selection:text-forest-dark">
+
+    <!-- ==================== 1. Sticky Navigation Bar ==================== -->
+    <header class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b border-gold/20 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo / Name -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-forest transition-colors">
+                        <i class="fa-solid  text-lg"></i>
+                         <img src="logo.jpg.jpeg" alt="Brand Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="block font-serif text-xl sm:text-2xl font-bold text-cream tracking-wide leading-none">Ceylo</span>
+                        <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gold font-medium mt-0.5">Cinnamon Estate</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+     <nav class="hidden md:flex items-center space-x-8"></nav>
+                    <a href="#home" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Home</a> 
+                    <a href="#about" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">About</a>
+                    <a href="#products" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Products</a>
+                    <a href="#booking " class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Booking </a>
+                    <a href="#quality" class="text-sm font-medium text-cream/90 hover:text-gold transition-colors">Quality</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-gold text-forest font-semibold text-sm hover:bg-gold-light transition-all shadow-sm">Contact Us</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-cream hover:text-gold focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-dark border-t border-gold/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-base font-medium text-cream hover:bg-forest-light hover:text-gold transition-colors">Home</a>
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-cream hover:bg-forest-light hover:text-gold transition-colors">About</a>
+            <a href="#products" class="block px-3 py-2.5 rounded-lg text-base font-medium text-cream hover:bg-forest-light hover:text-gold transition-colors">Products</a>
+            <a href="#quality" class="block px-3 py-2.5 rounded-lg text-base font-medium text-cream hover:bg-forest-light hover:text-gold transition-colors">Quality</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold bg-gold text-forest text-center mt-2">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. Hero Section ==================== -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-cream">
+        <!-- Decorative Top-Right & Bottom-Left Accent Circles -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs sm:text-sm font-medium tracking-wider uppercase">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Single-Estate Pure Sri Lankan Origin</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-cream">
+                        Authentic <span class="text-gold italic">Ceylon Cinnamon</span>, Straight from the Estate
+                    </h1>
+
+                    <p class="text-cream/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Hand-peeled with centuries-old Sri Lankan craftsmanship, sustainably grown in fertile tropical soil, and delivered fresh from our estate to kitchens and markets worldwide.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold text-forest font-semibold text-sm sm:text-base hover:bg-gold-light transition-all shadow-lg flex items-center justify-center space-x-2">
+                            <span>Explore Products</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/94740393092?text=Hello%20Ceylo%20Cinnamon%20Estate,%20I%20would%20like%20to%20inquire%20about%20your%20cinnamon%20products." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent border border-cream/40 text-cream font-medium text-sm sm:text-base hover:border-gold hover:text-gold transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Contact via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase Card -->
+                <div class="lg:col-span-5 hidden sm:block">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-gold/30 shadow-2xl bg-forest-light p-2">
+                        <div class="rounded-2xl overflow-hidden relative aspect-[4/5] bg-gradient-to-br from-cinnamon-dark via-cinnamon to-forest-dark flex flex-col justify-end p-8">
+                            <!-- Background Image with graceful fallback -->
+                            <img src="fee.jpg.jpeg" 
+                                 onerror="this.style.display='none'" 
+                                 alt="Ceylo Cinnamon Quills" 
+                                 class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay">
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/40 to-transparent"></div>
+                            <div class="relative z-10 space-y-2 border-l-2 border-gold pl-4">
+                                <span class="text-gold text-xs uppercase tracking-[0.2em] font-semibold">Cinnamomum verum</span>
+                                <h3 class="font-serif text-2xl text-cream">True Ceylon Heritage</h3>
+                                <p class="text-cream/75 text-sm font-light">Delicate sweetness, paper-thin layers, and ultra-low coumarin levels.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. About Us / Heritage Section ==================== -->
+    <section id="about" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Visual Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl bg-forest p-6 text-cream shadow-lg">
+                            <i class="fa-solid fa-seedling text-gold text-3xl mb-4"></i>
+                            <h3 class="font-serif text-xl font-semibold mb-1">100% Organic</h3>
+                            <p class="text-cream/75 text-xs sm:text-sm font-light">Grown naturally without chemical pesticides or synthetic fertilizers.</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-md bg-cinnamon-dark h-48 sm:h-56 flex items-center justify-center relative">
+                            <img src="https://placehold.co/400x450/5C3116/F0E7D8?text=Organic+Estate" alt="Organic Cinnamon Estate" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/5C3116/F0E7D8?text=Ceylo+Estate'">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-md bg-forest-light h-48 sm:h-56 flex items-center justify-center relative">
+                            <img src="https://placehold.co/400x450/2A4734/D9BC82?text=Hand+Peeled" alt="Hand Peeled Cinnamon" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x450/2A4734/D9BC82?text=Artisan+Craft'">
+                        </div>
+                        <div class="rounded-2xl bg-cream-dark border border-gold/30 p-6 text-forest shadow-md">
+                            <i class="fa-solid fa-hands-holding-circle text-cinnamon text-3xl mb-4"></i>
+                            <h3 class="font-serif text-xl font-semibold mb-1">Sustainable</h3>
+                            <p class="text-forest/75 text-xs sm:text-sm font-light">Ethical harvesting that preserves Sri Lanka's lush biodiversity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="space-y-6">
+                    <span class="text-cinnamon font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Our Heritage</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
+                        Rooted in Sri Lankan Tradition & Craftsmanship
+                    </h2>
+                    <p class="text-forest/80 leading-relaxed font-light">
+                        At <strong class="font-semibold text-forest">Ceylo Cinnamon Estate</strong>, every quill tells a story of passion, patience, and purity. Nestled in the verdant southern hills of Sri Lanka, our estate cultivates only genuine <em>Cinnamomum verum</em>—widely celebrated as the finest cinnamon in the world.
+                    </p>
+                    <p class="text-forest/80 leading-relaxed font-light">
+                        Our skilled master peelers harvest and hand-roll each delicate inner bark layer using traditional techniques passed down through generations. From soil to seal, we maintain strict single-estate traceability so you receive aromatic, golden-brown cinnamon at peak freshness.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gold/30">
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl font-bold text-cinnamon">100%</span>
+                            <span class="text-xs text-forest/70 uppercase tracking-wider">Pure Ceylon</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl font-bold text-cinnamon">Direct</span>
+                            <span class="text-xs text-forest/70 uppercase tracking-wider">From Estate</span>
+                        </div>
+                        <div>
+                            <span class="block font-serif text-2xl sm:text-3xl font-bold text-cinnamon">Low</span>
+                            <span class="text-xs text-forest/70 uppercase tracking-wider">Coumarin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. Our Products Section ==================== -->
+    <section id="products" class="py-20 sm:py-28 bg-cream-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-cinnamon font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Estate Collection</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest">Our Signature Products</h2>
+                <p class="text-forest/75 font-light text-sm sm:text-base">
+                    Freshly harvested and expertly graded for retail, gourmet culinary use, and wholesale export.
+                </p>
+            </div>
+
+            <!-- 4-Card Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                
+                <!-- Product 1: Cinnamon Sticks-->
+                <div class="bg-cream rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gold/20 flex flex-col group">
+                    <div class="relative h-52 bg-cinnamon-dark overflow-hidden">
+                        <img src="cinnamonsticks.jpg.jpeg" alt="Cinnamon Sticks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-forest text-[11px] font-bold uppercase tracking-wider">Finest Grade</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Cinnamon Sticks</h3>
+                        <p class="text-forest/75 text-sm font-light mb-4 flex-grow">
+                            The rarest and most prized grade of Ceylon cinnamon. Pencil-thin, delicate quills with a sweet, citrusy aroma.
+                        </p>
+                        <div class="text-xs text-cinnamon font-medium bg-cinnamon/10 px-3 py-2 rounded-lg mb-5">
+                            <i class="fa-solid fa-star mr-1"></i> Diameter: 6mm or less (Golden-tan)
+                        </div>
+                        <button onclick="inquireProduct('Alba Grade Cinnamon Quills')" class="w-full py-2.5 rounded-full bg-forest text-cream text-sm font-medium hover:bg-cinnamon transition-colors flex items-center justify-center space-x-2">
+                            <span>Inquire Now</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+              
+
+                <!-- Product 3: Cinnamon Powder -->
+                <div class="bg-cream rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gold/20 flex flex-col group">
+                    <div class="relative h-52 bg-cinnamon-light overflow-hidden">
+                        <img src="cinnamonpowder.jpg.jpeg" alt="Cinnamon Powder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cream text-forest text-[11px] font-bold uppercase tracking-wider">Organic</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Cinnamon Powder</h3>
+                        <p class="text-forest/75 text-sm font-light mb-4 flex-grow">
+                            Finely ground in small batches from pure Ceylon quills. Ideal for daily wellness teas, baking, and savory recipes.
+                        </p>
+                        <div class="text-xs text-cinnamon font-medium bg-cinnamon/10 px-3 py-2 rounded-lg mb-5">
+                            <i class="fa-solid fa-leaf mr-1"></i> Zero additives, 100% pure ground bark
+                        </div>
+                        <button onclick="inquireProduct('Cinnamon Powder')" class="w-full py-2.5 rounded-full bg-forest text-cream text-sm font-medium hover:bg-cinnamon transition-colors flex items-center justify-center space-x-2">
+                            <span>Inquire Now</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Cinnamon  Oil -->
+                <div class="bg-cream rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gold/20 flex flex-col group">
+                    <div class="relative h-52 bg-forest-light overflow-hidden">
+                        <img src="cinnamonoil.jpg.jpeg" alt="Cinnamon Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold-light text-forest text-[11px] font-bold uppercase tracking-wider">Steam Distilled</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2">Cinnamon  Oil</h3>
+                        <p class="text-forest/75 text-sm font-light mb-4 flex-grow">
+                            100% pure, steam-distilled essential oil extracted on the estate for aromatherapy, natural cosmetics, and culinary flavoring.
+                        </p>
+                        <div class="text-xs text-cinnamon font-medium bg-cinnamon/10 px-3 py-2 rounded-lg mb-5">
+                            <i class="fa-solid fa-droplet mr-1"></i> High cinnamaldehyde & eugenol purity
+                        </div>
+                        <button onclick="inquireProduct('Cinnamon Bark & Leaf Oil')" class="w-full py-2.5 rounded-full bg-forest text-cream text-sm font-medium hover:bg-cinnamon transition-colors flex items-center justify-center space-x-2">
+                            <span>Inquire Now</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+<!-- ================ Would you like to learn how cinnamon is made?=====================-->
+<section id="booking"
+ <body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Cinnamon Class | Ceylo Cinnamon Estate</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest': '#1a3c2f',
+                        'forest-dark': '#112920',
+                        'gold': '#d4a359',
+                        'cream': '#f8f5f0',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-forest text-cream font-sans antialiased selection:bg-gold selection:text-forest">
+
+
+    <!-- Booking Section -->
+    <section class="py-16 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left Side: Class Details -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs uppercase tracking-widest">
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Hands-On Estate Experience</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight">
+                    Book a <span class="italic text-gold">Cinnamon</span> Peeling Class
+                </h1>
+
+                <p class="text-cream/80 leading-relaxed">
+                    Learn centuries-old Sri Lankan cinnamon peeling craftsmanship directly from our master peelers. Walk through the organic estate, peel your own quills, and enjoy a freshly brewed Ceylon cinnamon tea tasting.
+                </p>
+
+                <!-- Highlights Card -->
+                <div class="bg-forest-dark/70 border border-gold/25 rounded-2xl p-6 space-y-4">
+                    <h3 class="font-serif text-xl text-gold">What's Included</h3>
+                    <ul class="space-y-3 text-sm text-cream/90">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold mt-1"></i>
+                            <span>Guided tour of our single-estate cinnamon plantation</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold mt-1"></i>
+                            <span>Live demonstration & hands-on peeling session</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold mt-1"></i>
+                            <span>Cinnamon tea & traditional Sri Lankan sweet tasting</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold mt-1"></i>
+                            <span>Take-home pack of fresh hand-peeled Alba quills</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="bg-forest-dark/50 border border-gold/20 rounded-xl p-4">
+                        <span class="block text-gold text-xs uppercase tracking-wider mb-1">Duration</span>
+                        <span class="font-semibold">2.5 Hours</span>
+                    </div>
+                    <div class="bg-forest-dark/50 border border-gold/20 rounded-xl p-4">
+                        <span class="block text-gold text-xs uppercase tracking-wider mb-1">Time Slots</span>
+                        <span class="font-semibold">9:00 AM / 2:30 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Booking Form -->
+            <div class="lg:col-span-7 bg-forest-dark border border-gold/30 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Reserve Your Spot</h2>
+                <p class="text-sm text-cream/70 mb-8">Fill in your details below and we will confirm your booking via WhatsApp or email.</p>
+
+                <form id="bookingForm" class="space-y-5">
+                    <!-- Name & Email -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">Full Name *</label>
+                            <input type="text" id="name" required placeholder="John Doe"
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">Email Address *</label>
+                            <input type="email" id="email" required placeholder="john@example.com"
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold transition">
+                        </div>
+                    </div>
+
+                    <!-- Phone & Guests -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">WhatsApp / Phone *</label>
+                            <input type="tel" id="phone" required placeholder="+94 77 123 4567"
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">Number of Guests *</label>
+                            <select id="guests" required
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream focus:outline-none focus:border-gold transition">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5+">5+ Guests (Group)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date & Time Slot -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">Preferred Date *</label>
+                            <input type="date" id="date" required
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream focus:outline-none focus:border-gold transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2">Time Slot *</label>
+                            <select id="timeSlot" required
+                                class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream focus:outline-none focus:border-gold transition">
+                                <option value="Morning (9:00 AM - 11:30 AM)">Morning (9:00 AM - 11:30 AM)</option>
+                                <option value="Afternoon (2:30 PM - 5:00 PM)">Afternoon (2:30 PM - 5:00 PM)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Special Notes -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gold mb-2">Special Requests (Optional)</label>
+                        <textarea id="notes" rows="3" placeholder="Dietary preferences, transport needs, etc."
+                            class="w-full px-4 py-3 rounded-xl bg-forest border border-gold/30 text-cream placeholder-cream/40 focus:outline-none focus:border-gold transition"></textarea>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button type="submit"
+                            class="flex-1 py-3.5 px-6 rounded-full bg-gold text-forest font-semibold hover:bg-cream transition flex items-center justify-center space-x-2">
+                            
+                            <a href="https://wa.me/94740393092?text=Hello%20Ceylo%20Cinnamon%20Estate,%20I%20would%20like%20to%20inquire%20about%20your%20cinnamon%20products." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-transparent border border-cream/40 text-cream font-medium text-sm sm:text-base hover:border-gold hover:text-gold transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                             <span>Book via WhatsApp</span>
+                        </button>
+                        <a href="index.html"
+                            class="py-3.5 px-6 rounded-full border border-gold/50 text-cream hover:border-gold hover:text-gold transition text-center text-sm font-medium">
+                            Back to Home
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Confirmation Message -->
+                <div id="confirmMsg" class="hidden mt-6 p-4 rounded-xl bg-gold/15 border border-gold text-cream text-sm text-center">
+                    Opening WhatsApp with your booking details...
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+ 
+</body>
+</html>
+ </section>
+    <!-- ==================== 5. Why Choose True Ceylon Section ==================== -->
+    <section id="quality" class="py-20 sm:py-24 bg-forest text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-gold font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">The Ceylo Standard</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Why Choose True Ceylon?</h2>
+                <p class="text-cream/75 font-light text-sm sm:text-base">
+                    Unlike common Cassia cinnamon, authentic Ceylon cinnamon is delicate, safe for daily consumption, and remarkably aromatic.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-forest-light/80 border border-gold/20 rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Ultra-Low Coumarin</h3>
+                    <p class="text-cream/70 text-sm font-light">Safe for everyday wellness and culinary use with naturally negligible coumarin content.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-forest-light/80 border border-gold/20 rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-hands"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Hand-Peeled Artisans</h3>
+                    <p class="text-cream/70 text-sm font-light">Carefully peeled and rolled by hand into delicate multi-layered quills for unmatched texture.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-forest-light/80 border border-gold/20 rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Single-Estate Origin</h3>
+                    <p class="text-cream/70 text-sm font-light">Full traceability directly from Ceylo Cinnamon Estate in Sri Lanka—never blended.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-forest-light/80 border border-gold/20 rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Organic Certified</h3>
+                    <p class="text-cream/70 text-sm font-light">Cultivated using eco-friendly farming practices free from artificial chemicals or preservatives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. Contact & Order Inquiry Section ==================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream-dark rounded-3xl overflow-hidden shadow-xl border border-gold/25 grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 bg-forest text-cream p-8 sm:p-12 flex flex-col justify-between space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-gold text-xs uppercase tracking-[0.2em] font-semibold">Get In Touch</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold">Orders Inquiries</h2>
+                        <p class="text-cream/75 font-light text-sm leading-relaxed">
+                            Whether you are looking for retail packs, private labeling, or bulk export orders, our estate team is ready to assist you.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5 text-sm">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-cream">Estate Location</p>
+                                <p class="text-cream/70 font-light">Weigama, Matara, Southern Province, Sri Lanka</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-cream">Email Us</p>
+                                <p class="text-cream/70 font-light">ceylocinnamonestate.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-cream">WhatsApp Direct</p>
+                                <p class="text-cream/70 font-light">+94740393092</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/94740393092?text=Hello%20Ceylo%20Cinnamon%20Estate,%20I%20would%20like%20to%20place%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 w-full py-3.5 rounded-full bg-gold text-forest font-semibold text-sm hover:bg-gold-light transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Right Inquiry Form -->
+                <div class="lg:col-span-7 p-8 sm:p-12 bg-cream">
+                    <form id="inquiry-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-forest mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Your name"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-forest focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-forest mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-forest focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="product" class="block text-sm font-medium text-forest mb-2">Product Interest</label>
+                            <select id="product" name="product"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-forest focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition">
+                                <option value=" Cinnamon Sticks">Cinnamon Sticks</option>
+                                <option value="Cinnamon Oil">Cinnamon Oils</option>
+                                <option value=" Cinnamon Powder"> Cinnamon Powder</option>
+                                
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-forest mb-2">Message / Quantity *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us about the quantity, destination country, or any questions you have..."
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-forest/15 text-forest focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-forest text-cream font-semibold text-sm sm:text-base hover:bg-cinnamon transition-colors shadow-md flex items-center justify-center space-x-2">
+                            <span>Send Inquiry</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. Footer ==================== -->
+    <footer class="bg-forest-dark text-cream/75 border-t border-gold/20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-lg text-cream font-semibold">Ceylo Cinnamon Estate</p>
+                <p class="text-xs text-cream/60 mt-1">Authentic Sri Lankan Ceylon Cinnamon • Grown with Care</p>
+            </div>
+            <div class="flex space-x-6 text-sm">
+                <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                <a href="#about" class="hover:text-gold transition-colors">About</a>
+                <a href="#products" class="hover:text-gold transition-colors">Products</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+            <p class="text-xs text-cream/50">
+                &copy; <span id="year"></span> Ceylo Cinnamon Estate. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== Confirmation Toast Notification ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 max-w-sm bg-forest text-cream border border-gold rounded-2xl shadow-2xl p-4 flex items-start space-x-3">
+        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="flex-grow">
+            <h4 class="font-semibold text-sm text-cream">Inquiry Received!</h4>
+            <p id="toast-message" class="text-xs text-cream/80 mt-0.5">Thank you for contacting Ceylo Cinnamon Estate. We will respond shortly.</p>
+        </div>
+        <button onclick="hideToast()" class="text-cream/60 hover:text-cream">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- ==================== JavaScript Interactions ==================== -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Pre-select product and scroll smoothly to Contact Form
+        function inquireProduct(productName) {
+            const productSelect = document.getElementById('product');
+            productSelect.value = productName;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            // Focus on name field after scroll
+            setTimeout(() => {
+                document.getElementById('name').focus();
+            }, 600);
+        }
+
+        // Toast helper functions
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimeout;
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            toast.classList.add('hidden');
+        }
+
+        // Handle client-side inquiry form submission
+        const inquiryForm = document.getElementById('inquiry-form');
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const product = document.getElementById('product').value;
+
+            showToast(`Thank you, ${name}! Your inquiry for ${product} has been noted. We will get back to you soon.`);
+            inquiryForm.reset();
+        });
+    </script>
+</body>
+</html>
